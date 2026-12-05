@@ -1,0 +1,6 @@
+/.quarto/
+
+**/*.quarto_ipynb
+
+# Paper PDFs are kept in the private record store, never in this public repository.
+/assets/pubs/

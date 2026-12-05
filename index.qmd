@@ -1,0 +1,14 @@
+---
+title: ""
+title-block-style: none
+toc: false
+---
+
+::: {.hero}
+{{< include data/_gen/index_hero.html >}}
+:::
+
+::: {.home-section}
+{{< include data/_gen/index_interests.html >}}
+
+:::

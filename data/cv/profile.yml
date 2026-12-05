@@ -1,0 +1,17 @@
+# Single source for identity/contact. Used by the CV page header.
+name_first: Dong-Joon
+name_last: Yi
+position: Ph.D. student
+department: Department of Electronic Engineering
+school: Hanyang University
+lab: Semiconductor Nanophotonics Laboratory
+lab_department: Department of Physics, Hanyang University
+advisor: Prof. Mun Seok Jeong
+emails:
+  - iverydj@hanyang.ac.kr
+  - iver.ydj@gmail.com
+homepage: https://iverydj.github.io
+scholar: https://scholar.google.co.kr/citations?user=MZE2mWsAAAAJ&hl=en
+github: https://github.com/iverydj
+# Bump when CV content changes (also update the "Last updated" line in index.qmd).
+updated: 05 December 2026

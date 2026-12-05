@@ -1,0 +1,10 @@
+```{=html}
+{% for t in teaching %}
+<p class="edu-entry">
+<span class="edu-school">{{ t.school }}</span><br>
+{% for i in t['items'] %}
+<span class="edu-lab">{{ i.label }}</span> <span class="edu-detail">· {{ i.detail }}</span>{% if not loop.last %}<br>{% endif +%}
+{% endfor %}
+</p>
+{% endfor %}
+```

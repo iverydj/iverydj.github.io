@@ -1,0 +1,10 @@
+```{=html}
+<h2 class="home-heading">{{ research.intro.heading }}</h2>
+<div class="research-keywords">
+{% for st in research.intro.strands %}
+  <span>{{ st.name }}</span>
+{% endfor %}
+</div>
+<p class="home-lead">{{ research.intro.summary | safe }}</p>
+<p class="home-more"><a href="research.html">See Research &rarr;</a></p>
+```

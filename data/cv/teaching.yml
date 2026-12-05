@@ -1,0 +1,36 @@
+# Shown under "Mentoring", newest first, one entry per school. Only entries confirmed by records
+# or by D.-J. Yi. The pages show `school` and `items` (label + detail, years in parentheses);
+# `courses` is the full record of the teaching assistantships and is not displayed.
+# `course_ko` is the official course title; `course` is its English rendering.
+- school: Hanyang University
+  items:
+    - label: Teaching Assistant
+      detail: General Physics and Experiment 1, 2 (2025); Quantum Optical Devices, graduate course (2024)
+    - label: Research Mentoring
+      detail: Graduate and undergraduate students
+  courses:
+    - course: General Physics and Experiment 1
+      course_ko: 일반물리학및실험1
+      department: Department of Physics
+      terms: [Spring 2025, Fall 2025]
+    - course: General Physics and Experiment 2
+      course_ko: 일반물리학및실험2
+      department: Department of Physics
+      terms: [Fall 2025]
+    - course: Quantum Optical Devices (graduate course)
+      course_ko: 양자광학소자
+      terms: [Spring 2024]
+
+- school: Dongguk University
+  items:
+    - label: Teaching Assistant
+      detail: General Physics and Experiment 2 (2021, 2022); Mechanics and Modern Physics (2023)
+  courses:
+    - course: Mechanics and Modern Physics
+      course_ko: 역학및현대물리실험
+      department: Department of Physics
+      terms: [Spring 2023]
+    - course: General Physics and Experiment 2
+      course_ko: 일반물리학및실험2
+      department: Department of Physics
+      terms: [Fall 2021, Fall 2022]

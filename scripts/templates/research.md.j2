@@ -1,0 +1,48 @@
+<p class="research-lead">{{ research.intro.statement | safe }}</p>
+
+{% for t in research.themes %}
+::: {.research-theme}
+
+## {{ t.title }}
+
+<div class="rs-body">
+<ul class="rs-points">
+{% for pt in t.points %}
+<li class="rs-point">{{ pt | prose }}</li>
+{% endfor %}
+</ul>
+<div class="rs-figures">
+{% for f in t.figures %}
+<figure class="rs-fig" id="{{ f.id }}">
+<button type="button" class="rs-zoom" aria-label="Enlarge figure"><img src="{{ f.file }}" alt="{{ f.alt }}" loading="lazy"></button>
+<figcaption><span class="rs-fig-num">Fig. {{ f.num }}.</span> {{ f.caption | safe }} <span class="rs-fig-src">{{ [f.ref] | cite }}</span></figcaption>
+</figure>
+{% endfor %}
+</div>
+</div>
+
+:::
+
+{% endfor %}
+
+<dialog class="rs-dialog" aria-label="Enlarged figure">
+<form method="dialog"><button class="rs-dialog-close" aria-label="Close">&times;</button></form>
+<img alt="">
+<p class="rs-dialog-cap"></p>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector(".rs-dialog");
+  if (!dialog || !dialog.showModal) return;
+  document.documentElement.classList.add("rs-js");
+  const img = dialog.querySelector("img"), cap = dialog.querySelector(".rs-dialog-cap");
+  document.querySelectorAll(".rs-zoom").forEach(button => button.addEventListener("click", () => {
+    const thumb = button.querySelector("img");
+    img.src = thumb.currentSrc || thumb.src;
+    img.alt = thumb.alt;
+    cap.innerHTML = button.closest("figure").querySelector("figcaption").innerHTML;
+    dialog.showModal();
+  }));
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+})();
+</script>

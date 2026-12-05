@@ -1,0 +1,9 @@
+```{=html}
+<table class="skills-tbl">
+<tbody>
+{% for s in skills %}
+<tr><th scope="row">{{ s.category }}</th><td>{{ s['items'] }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+```

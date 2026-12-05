@@ -1,0 +1,29 @@
+---
+title: "Career"
+toc: false
+---
+
+::: {.section-block .career-edu}
+## Background
+
+{{< include data/_gen/career_education.html >}}
+:::
+
+::: {.section-block .career-fellowship}
+## Research Fellowship
+
+{{< include data/_gen/career_grants.html >}}
+:::
+
+::: {.section-block .career-teaching}
+## Mentoring
+
+{{< include data/_gen/career_teaching.html >}}
+:::
+
+::: {.section-block .career-skills}
+## Skills {.section-title}
+
+{{< include data/_gen/career_skills.html >}}
+
+:::

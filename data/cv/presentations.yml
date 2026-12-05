@@ -1,0 +1,68 @@
+# Conference presentations given by D.-J. Yi (as the presenter), newest first.
+# One entry per work: when the same title was presented at several meetings, the entry names the
+# largest meeting, and `also_at` keeps the others as a record only (not displayed on any page).
+# `title` is the registered abstract title and may contain HTML (<sub>). `type`: Oral | Poster.
+# `date`: month and year of the meeting. `award` is optional. The pages show `country`, not `city`.
+- title: A Deep Learning Interpretation of Raman Spectra for Carbon Nanotube Quality Assessment
+  event: NANO KOREA 2026
+  city: Goyang
+  country: Republic of Korea
+  date: Jul 2026
+  type: Poster
+
+- title: Complementary p- and n-Channel Transistors with 2D Mo<sub>1−x</sub>W<sub>x</sub>Te<sub>2</sub> via Polarity Conversion
+  event: 2026 KPS Spring Meeting
+  organizer: Korean Physical Society
+  city: Daejeon
+  country: Republic of Korea
+  date: Apr 2026
+  type: Oral
+  award: Outstanding Presentation Award
+  also_at:
+    - {event: 2026 KPS Fall Meeting, type: Poster}
+    - {event: VASSCAA-13, type: Poster}
+    - {event: ISPSA 2026, type: Poster}
+    - {event: KVS 2026 Winter Meeting, type: Poster}
+    - {event: KCS 2026, type: Poster}
+
+# First author of this poster is H. C. Suh; presented by D.-J. Yi.
+- title: Explainable Artificial Intelligence Prediction of Tip Geometry for Pre-Assessment of Tip-Enhanced Raman Spectroscopy Performance
+  event: ANSTO User Meeting 2025
+  organizer: Australian Nuclear Science and Technology Organisation
+  city: Melbourne
+  country: Australia
+  date: Nov 2025
+  type: Poster
+
+- title: Polarity-Tunable Mo<sub>1−x</sub>W<sub>x</sub>Te<sub>2</sub> Transistors with Asymmetric Contacts for CMOS Inverter
+  event: International Nanophotonics and Nanoenergy Conference (INPEC 2025)
+  city: Seoul
+  country: Republic of Korea
+  date: Jul 2025
+  type: Poster
+
+- title: Hybrid-Metal Contacts in Two-Dimensional Mo<sub>1−x</sub>W<sub>x</sub>Te<sub>2</sub> for CMOS Inverter
+  event: 2025 KPS Spring Meeting
+  organizer: Korean Physical Society
+  city: Daejeon
+  country: Republic of Korea
+  date: Apr 2025
+  type: Poster
+
+- title: Inverse Design of High-Order Dammann Gratings for Uniform Multi-Beam Diffraction
+  event: Optics and Photonics Congress 2024 (OPC 2024)
+  organizer: Optical Society of Korea
+  city: Jeju
+  country: Republic of Korea
+  date: Jul 2024
+  type: Poster
+
+- title: Correlation between Defect States and Electrical Properties of InSnZnO/InGaZnO Multi-layered Channel Thin-film Transistor
+  event: 2023 MRS Spring Meeting & Exhibit
+  organizer: Materials Research Society
+  city: San Francisco, CA
+  country: USA
+  date: Apr 2023
+  type: Poster
+  also_at:
+    - {event: Samsung GTS 2023, type: Poster}

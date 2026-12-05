@@ -1,0 +1,160 @@
+```{=html}
+<div class="cv-toolbar">
+  <span class="cv-updated">Last updated: {{ profile.updated }}</span>
+  <button type="button" class="cv-print" onclick="window.print()">Save as PDF</button>
+</div>
+
+<article class="cv-sheet">
+
+<header class="cv-header quarto-title-block">
+  <h1 class="cv-name"><span class="cv-first">{{ profile.name_first }}</span> <span class="cv-last">{{ profile.name_last }}</span></h1>
+  <p class="cv-position">{{ profile.position }}, {{ profile.department }}, {{ profile.school }}</p>
+  <p class="cv-affil">{{ profile.lab }} <span class="cv-sep">|</span> Advisor: {{ profile.advisor }}</p>
+  <p class="cv-contact">
+    {% for m in profile.emails %}<a href="mailto:{{ m }}">{{ m }}</a>{% if not loop.last %} <span class="cv-sep">|</span> {% endif %}{% endfor %}
+    <span class="cv-sep">|</span> <a href="{{ profile.homepage }}">{{ profile.homepage | replace('https://', '') }}</a>
+    <span class="cv-sep">|</span> <a href="{{ profile.scholar }}">Google Scholar</a>
+    <span class="cv-sep">|</span> <a href="{{ profile.github }}">{{ profile.github | replace('https://', '') }}</a>
+  </p>
+</header>
+
+<section class="cv-section cv-research">
+<h2 class="cv-h2-split"><span>{{ "Research Interests" | accent_first }}</span> <span class="cv-strands">{% for st in research.intro.strands %}{{ st.name }}{% if not loop.last %} <span class="cv-sep">·</span> {% endif %}{% endfor %}</span></h2>
+<p class="cv-lead">{{ research.intro.summary | safe }}</p>
+</section>
+
+<section class="cv-section">
+<h2>{{ "Education" | accent_first }}</h2>
+{% for e in education %}
+<div class="cv-entry">
+  <div class="cv-entry-row">
+    <span class="cv-entry-title">{{ e.degree }} in {{ e.field }} <span class="cv-gpa">(GPA {{ e.gpa }})</span></span>
+    <span class="cv-entry-date">{{ e.period }}{% if e.expected is defined %} (expected {{ e.expected }}){% endif %}</span>
+  </div>
+  <div class="cv-entry-row cv-entry-sub">
+    <span class="cv-entry-org">{{ e.department }}, {{ e.school }}</span>
+    <span class="cv-entry-loc">{{ e.location }}</span>
+  </div>
+  <ul class="cv-items">
+    {% if e.lab is defined %}<li>{{ e.lab }} - Advisor: {{ e.advisor }}</li>{% endif +%}
+    {% if e.thesis is defined %}<li>Thesis: “{{ e.thesis }}”</li>{% endif %}
+    {% for n in e.cv_notes | default([]) %}<li>{{ n }}</li>{% endfor %}
+  </ul>
+</div>
+{% endfor %}
+</section>
+
+<section class="cv-section">
+<h2>{{ "Research Fellowship" | accent_first }}</h2>
+{% for g in grants %}
+<div class="cv-entry">
+  <div class="cv-entry-row">
+    <span class="cv-entry-title">{{ g.role }}</span>
+    <span class="cv-entry-date">{{ g.period }}</span>
+  </div>
+  <div class="cv-entry-row cv-entry-sub">
+    <span class="cv-entry-org">{{ g.program }}</span>
+    <span class="cv-entry-loc">{{ g.amount }}</span>
+  </div>
+  <ul class="cv-items">
+    <li>Project: “{{ g.title }}”</li>
+    <li>{{ g.funder }} through the National Research Foundation of Korea (NRF).</li>
+  </ul>
+</div>
+{% endfor %}
+</section>
+
+<section class="cv-section">
+<h2>{{ "Scholarships & Awards" | accent_first }}</h2>
+<table class="cv-table cv-awards">
+<tbody>
+{% for a in awards %}
+<tr>
+  <td class="cv-award-year">{{ a.year }}</td>
+  <td><span class="cv-award-title">{{ a.title }}</span>{% if a.detail is defined %}<span class="cv-award-detail">, {{ a.detail }}</span>{% endif %}</td>
+  <td class="cv-award-org">{{ a.org }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+
+<section class="cv-section">
+<h2>{{ "Mentoring" | accent_first }}</h2>
+{% for t in teaching %}
+<div class="cv-entry">
+  <div class="cv-entry-row">
+    <span class="cv-entry-title">{{ t.school }}</span>
+  </div>
+  <ul class="cv-items">
+    {% for i in t['items'] %}<li>{{ i.label }}: {{ i.detail }}</li>{% endfor +%}
+  </ul>
+</div>
+{% endfor %}
+</section>
+
+<section class="cv-section">
+<h2>{{ "Skills" | accent_first }}</h2>
+<table class="cv-table cv-skills">
+<tbody>
+{% for s in skills %}
+<tr><th scope="row" class="cv-skill-cat">{{ s.category }}</th><td>{{ s['items'] }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+
+<section class="cv-section cv-research">
+<h2>{{ "Research" | accent_first }}</h2>
+{% for t in research.themes %}
+<h3>{{ loop.index }}. {{ t.title }}</h3>
+<ul class="cv-items">
+{% for item in t['items'] %}
+  <li>{{ item.text | safe }}{% if item.refs is defined %} <span class="cv-status">({{ item.refs | cite('#cv-pub-') }})</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endfor %}
+</section>
+
+<section class="cv-section">
+<h2>{{ "Publications" | accent_first }}</h2>
+<p class="cv-note">First†, Corresponding*</p>
+<h3>In Preparation</h3>
+<ul class="cv-pubs">
+{% for m in manuscripts %}
+  <li>{{ m.authors | authors('<span class="cv-me">', '</span>') }}, “{{ m.title | safe }},”{% if m.venue is defined %} <span class="cv-pub-venue">{{ m.venue }}</span>,{% endif %} in preparation.</li>
+{% endfor %}
+</ul>
+<h3>Published</h3>
+<ul class="cv-pubs">
+{% for p in papers %}
+  <li id="cv-pub-{{ p.id }}">{{ p.authors | authors('<span class="cv-me">', '</span>') }}, “{{ p.title | safe }},” <span class="cv-pub-venue">{{ p.venue }}</span>{% if p.detail is defined %}, {{ p.detail }}{% endif %} ({{ p.year }}){% if p.doi is defined %}, <a class="cv-doi" href="https://doi.org/{{ p.doi }}">DOI:{{ p.doi }}</a>{% else %}, <a class="cv-doi" href="{{ p.url }}">{{ p.url | replace('https://', '') }}</a>{% endif %}</li>
+{% endfor %}
+</ul>
+</section>
+
+<section class="cv-section">
+<h2>{{ "Patents" | accent_first }}</h2>
+<ul class="cv-pubs">
+{% for t in patents %}
+  <li>{{ t.authors | authors('<span class="cv-me">', '</span>') }}. “{{ t.title }}.” <span class="cv-pub-venue">{{ t.venue }}</span>, {{ t.number }}.</li>
+{% endfor %}
+</ul>
+</section>
+
+<section class="cv-section">
+<h2>{{ "Presentations" | accent_first }}</h2>
+<ul class="cv-talks">
+{% for t in presentations %}
+  <li><span class="cv-talk-title">{{ t.title | safe }}.</span> <span class="cv-talk-meta"><span class="cv-pub-venue">{{ t.event }}</span>, {{ t.country }}, {{ t.date }}. {{ t.type }}{% if t.award is defined %}, <b>{{ t.award }}</b>{% endif %}.</span></li>
+{% endfor %}
+</ul>
+</section>
+
+<footer class="cv-footer">
+  <span>{{ profile.name_first }} {{ profile.name_last }} · Curriculum Vitae</span>
+  <span>Last updated: {{ profile.updated }}</span>
+</footer>
+
+</article>
+```

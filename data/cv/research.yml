@@ -1,0 +1,116 @@
+# Research overview. Revised 2026-12-05: three strands in a fixed order: AI for spectroscopy, optics,
+# device physics.
+# Style (set by D.-J. Yi): plain nominal phrases ("Research on ...", "... of ..."), no first-person
+# sentences, no figurative wording, as few subdivisions as possible.
+# `intro`: `statement` (one short paragraph) opens the Research page. Home and CV show only `summary`
+# (one sentence) and the names of `strands` (names must equal the theme titles; `role` is a one-line
+# description kept as a record, not displayed). `heading` is the Home heading.
+# Each theme: `points` (one-line entries for the Research page), `figures`, and `items` (the same
+# entries for the CV, with `refs` instead of inline markers).
+# In `points`, {fig:<file stem>} becomes a linked "Fig. N" and {cite:<id>,<id>} a linked "Venue Year"
+# pointing at the Publications page. Inline <span> classes: rs-mat = material, rs-tech = technique,
+# rs-method = method.
+# Work led by others names only the part D.-J. Yi did. No role or status labels. Unpublished work
+# stays at topic level.
+# `figures`: taken from published papers (`ref` = paper id, shown as the source); file under
+# assets/research/, short caption, alt text.
+intro:
+  heading: Experimental physics with spectroscopy and explainable AI
+  statement: >-
+    Experimental research on the physics of solid-state materials. Optical spectra and electrical
+    transients are measured and analyzed with interpretable machine learning to identify the physical
+    mechanisms that determine material and device properties.
+  summary: >-
+    Experimental research on the physics of solid-state materials, using optical spectroscopy, electrical
+    measurements and interpretable machine learning.
+  strands:
+    - name: AI for Spectroscopy
+      role: Interpretable machine learning for the analysis of spectra.
+    - name: Optics and Nanospectroscopy
+      role: Nonlinear-optical imaging and tip-enhanced Raman spectroscopy.
+    - name: Device Physics
+      role: Defects and carriers in oxide and 2D semiconductor devices.
+
+themes:
+  - title: AI for Spectroscopy
+    points:
+      - >-
+        <span class="rs-method">Interpretable deep learning</span> that predicts the electrical conductivity
+        of <span class="rs-mat">carbon-nanotube films</span> from Raman spectra.
+      - >-
+        Noise reduction of Raman spectra of <span class="rs-mat">2D materials</span> with deep learning that
+        preserves peak positions and widths.
+      - >-
+        Effect of numerical precision on the results of nonlinear <span class="rs-tech">FDTD</span>
+        simulations {fig:precision_fdtd} {cite:10}.
+    figures:
+      - file: assets/research/precision_fdtd.webp
+        ref: 10
+        alt: FP64 versus FP32 results for water geometry optimization and for FDTD transmittance spectra and second-harmonic response of a Kerr medium.
+        caption: Single (FP32) versus double (FP64) precision in DFT and nonlinear FDTD simulations.
+    items:
+      - text: >-
+          <span class="rs-method">Interpretable deep learning</span> that predicts the electrical conductivity
+          of carbon-nanotube films from Raman spectra.
+      - text: >-
+          Noise reduction of Raman spectra of 2D materials with deep learning that preserves peak positions and widths.
+      - text: >-
+          Effect of numerical precision on the results of nonlinear <span class="rs-tech">FDTD</span> simulations.
+        refs: [10]
+
+  - title: Optics and Nanospectroscopy
+    points:
+      - >-
+        Design and construction of a <span class="rs-tech">second-harmonic imaging</span> setup for
+        noncontact measurement of the electrical state of thin-film transistors in a device array
+        {fig:shg_scanner} {cite:5}.
+      - >-
+        <span class="rs-tech">Tip-enhanced Raman spectroscopy</span> of defects and strain in
+        <span class="rs-mat">2D materials</span>, with <span class="rs-tech">FDTD</span> simulation of the
+        near field {cite:6,9}.
+    figures:
+      - file: assets/research/shg_scanner.webp
+        ref: 5
+        alt: Diagram of a scanning second-harmonic imaging system over an array of IGZO transistors, with optical and second-harmonic images of passed and failed devices.
+        caption: Second-harmonic imaging of a transistor array; failed devices show a strong signal in the channel.
+    items:
+      - text: >-
+          Design and construction of a <span class="rs-tech">second-harmonic imaging</span> setup for
+          noncontact measurement of the electrical state of thin-film transistors.
+        refs: [5]
+      - text: >-
+          <span class="rs-tech">Tip-enhanced Raman spectroscopy</span> of defects and strain in 2D materials,
+          with <span class="rs-tech">FDTD</span> simulation of the near field.
+        refs: [6, 9]
+
+  - title: Device Physics
+    points:
+      - >-
+        Defect states in <span class="rs-mat">InSnZnO/InGaZnO</span> bilayer transistors and their relation
+        to mobility and bias stability {fig:defect_band} {cite:8}.
+      - >-
+        Measurement of defect states by current transient spectroscopy
+        (<span class="rs-tech">PICTS</span>, <span class="rs-tech">DLTS</span>) in oxide and 2D
+        semiconductors {fig:picts_principle} {cite:1,2,3}.
+      - >-
+        Carrier-type conversion of <span class="rs-mat">Mo<sub>1−x</sub>W<sub>x</sub>Te<sub>2</sub></span>
+        for complementary transistors.
+    figures:
+      - file: assets/research/defect_band.webp
+        ref: 8
+        alt: Band alignment of ITZO and IGZO, defect densities versus ITZO thickness, and band diagrams of trapping under bias stress.
+        caption: Defect states and bias-stress threshold shifts in ITZO/IGZO thin-film transistors.
+      - file: assets/research/picts_principle.webp
+        ref: 1
+        alt: Schematic of PICTS on an IGZO thin-film transistor, with the light pulse and the resulting current transient.
+        caption: Principle of photo-induced current transient spectroscopy (PICTS).
+    items:
+      - text: >-
+          Defect states in oxide bilayer transistors and their relation to mobility and bias stability.
+        refs: [8]
+      - text: >-
+          Measurement of defect states by current transient spectroscopy (<span class="rs-tech">PICTS</span>,
+          <span class="rs-tech">DLTS</span>) in oxide and 2D semiconductors.
+        refs: [1, 2, 3]
+      - text: >-
+          Carrier-type conversion of Mo<sub>1−x</sub>W<sub>x</sub>Te<sub>2</sub> for complementary transistors.

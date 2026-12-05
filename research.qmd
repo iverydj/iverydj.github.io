@@ -1,0 +1,10 @@
+---
+title: "Research"
+toc: false
+---
+
+::: {.section-block .research-content}
+
+{{< include data/_gen/research.md >}}
+
+:::
