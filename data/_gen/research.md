@@ -2,7 +2,7 @@
 
 ::: {.research-theme}
 
-## AI for Spectroscopy
+## AI for Science
 
 <div class="rs-body">
 <ul class="rs-points">

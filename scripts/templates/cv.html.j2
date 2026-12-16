@@ -37,7 +37,6 @@
   </div>
   <ul class="cv-items">
     {% if e.lab is defined %}<li>{{ e.lab }} - Advisor: {{ e.advisor }}</li>{% endif +%}
-    {% if e.thesis is defined %}<li>Thesis: “{{ e.thesis }}”</li>{% endif %}
     {% for n in e.cv_notes | default([]) %}<li>{{ n }}</li>{% endfor %}
   </ul>
 </div>

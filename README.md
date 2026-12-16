@@ -19,7 +19,7 @@ GitHub Pages serves the `main` branch's `/docs` directory.
     Shown on the Publications page and the CV.
   - `teaching.yml`: teaching assistantships and mentoring, shown on the Career page and the CV.
   - `research.yml`: an `intro` block (`statement` opens the Research page; `summary` and the `strands` names open
-    Home and CV) and three themes in a fixed order (AI for spectroscopy; optics and nanospectroscopy; device physics).
+    Home and CV) and three themes in a fixed order (AI for science; optics and nanospectroscopy; device physics).
     Each theme has one-line `points` for the Research page that cite figures and papers with `{fig:<stem>}`
     and `{cite:<ids>}` markers, numbered `figures` taken from published papers, and concise `items` used on the CV.
     Unpublished work stays at topic level.

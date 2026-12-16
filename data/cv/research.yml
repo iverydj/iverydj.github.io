@@ -1,4 +1,4 @@
-# Research overview. Revised 2026-12-05: three strands in a fixed order: AI for spectroscopy, optics,
+# Research overview. Revised 2026-12-05: three strands in a fixed order: AI for science, optics,
 # device physics.
 # Style (set by D.-J. Yi): plain nominal phrases ("Research on ...", "... of ..."), no first-person
 # sentences, no figurative wording, as few subdivisions as possible.
@@ -24,7 +24,7 @@ intro:
     Experimental research on the physics of solid-state materials, using optical spectroscopy, electrical
     measurements and interpretable machine learning.
   strands:
-    - name: AI for Spectroscopy
+    - name: AI for Science
       role: Interpretable machine learning for the analysis of spectra.
     - name: Optics and Nanospectroscopy
       role: Nonlinear-optical imaging and tip-enhanced Raman spectroscopy.
@@ -32,7 +32,7 @@ intro:
       role: Defects and carriers in oxide and 2D semiconductor devices.
 
 themes:
-  - title: AI for Spectroscopy
+  - title: AI for Science
     points:
       - >-
         <span class="rs-method">Interpretable deep learning</span> that predicts the electrical conductivity
