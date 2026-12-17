@@ -7,6 +7,6 @@
 - category: Machine Learning
   items: Deep learning for scientific data, explainable AI
 - category: Simulation
-  items: Finite-difference time-domain (FDTD) simulation, including a self-developed CUDA-accelerated, multi-GPU fork of Meep
+  items: Finite-difference time-domain (FDTD) simulation, including a self-developed GPU-accelerated FDTD solver
 - category: Fabrication
   items: Photolithography, magnetron sputtering
